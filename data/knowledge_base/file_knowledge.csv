@@ -1,0 +1,38 @@
+id,keywords,file_names,extensions,description,risk_level,suggested_action,related_software,tips
+pip_cache,"pip,cache,wheels,tarballs",pip,,pip 下载的包缓存，删除后需重新下载，不影响已安装的包,低,清理,pip,可安全删除；下次 pip install 时会自动重新下载
+pycache,"python,bytecode,compiled,pycache",__pycache__,.pyc,Python 字节码缓存，删除后会自动重新生成，不影响运行,低,清理,python,删除后首次 import 会稍慢但会自动重建
+node_modules,"node,modules,dependencies,javascript,npm",node_modules,,Node.js 项目依赖，体积通常巨大。删除后需运行 npm install 重新安装,中,谨慎,node.js,确认项目不再使用或已备份 package.json 后再删除
+npm_cache,"npm,cache,registry",.npm,,npm 包管理器缓存，清理后可释放空间，不影响已安装的包,低,清理,npm,"npm cache clean --force 等效操作"
+mypy_cache,"mypy,type,check,python",.mypy_cache,,Mypy 类型检查缓存，可安全删除,低,清理,mypy,下次运行 mypy 时会重新生成
+pytest_cache,"pytest,test,cache,python",.pytest_cache,,Pytest 测试框架缓存，包含上次测试的状态,低,清理,pytest,删除后不影响功能；下次运行测试会重新生成
+go_mod_cache,"go,golang,modules,cache",go,,Go 模块缓存，存放下载的依赖包,中,谨慎,go,删除后需重新下载；建议用 go clean -modcache 代替
+cargo_cache,"rust,cargo,crate,registry",.cargo,,Rust 包管理器 Cargo 的缓存,中,谨慎,rust,删除后需重新下载 crates；建议用 cargo-cache 工具管理
+maven_repo,"maven,java,repository,dependencies",.m2,,Maven 本地仓库，存放 Java 依赖 jar 包,中,谨慎,maven,体积可能巨大；确认项目依赖后再清理
+gradle_cache,"gradle,build,cache,java",.gradle,,Gradle 构建缓存和 wrapper 文件,中,谨慎,gradle,删除后可显著释放空间但需重新下载依赖
+venv_dir,"virtualenv,venv,environment,python","venv,.venv",,Python 虚拟环境目录,中,谨慎,python,删除前确认不再需要该环境；建议导出 requirements.txt 备份
+conda_pkgs,"conda,anaconda,packages,cache",pkgs,,Conda 包缓存目录,低,清理,conda,"conda clean --all 等效操作"
+thumbs_db,"thumbs,thumbnail,windows",Thumbs.db,,Windows 缩略图缓存文件，可安全删除,低,清理,Windows,资源管理器会自动重建
+ds_store,"finder,macos,metadata",.DS_Store,,macOS Finder 目录元数据文件，在非 macOS 系统上无用,低,清理,macOS,Windows/Linux 上可安全删除
+desktop_ini,"windows,desktop,configuration",desktop.ini,,Windows 文件夹自定义配置文件,低,保留,Windows,通常不建议删除；删除后文件夹图标和设置可能丢失
+recycle_bin,"recycle,bin,trash,windows","$RECYCLE.BIN",,Windows 回收站系统目录,低,清理,Windows,用系统自带磁盘清理工具更安全
+system_temp,"temp,temporary,system,windows","Temp,%TEMP%",,Windows 系统临时文件夹,低,清理,Windows,建议用系统磁盘清理工具而非手动删除
+windows_prefetch,"prefetch,boot,windows",Prefetch,,Windows 预读文件，加速程序启动,低,清理,Windows,删除后首次启动程序会稍慢
+trash_dir,"trash,ubuntu,linux",.Trash,,Linux 回收站目录,低,清理,Linux,确认不需要恢复已删除文件后再清理
+chrome_cache,"chrome,google,browser,cache",,Cache,Google Chrome 浏览器缓存,低,清理,Chrome,可通过浏览器设置界面清理
+firefox_cache,"firefox,mozilla,browser,cache",,Cache,Firefox 浏览器缓存,低,清理,Firefox,可通过浏览器设置界面清理
+edge_cache,"edge,microsoft,browser,cache",,Cache,Microsoft Edge 浏览器缓存,低,清理,Edge,可通过浏览器设置界面清理
+safari_cache,"safari,apple,browser,cache",,Cache,Safari 浏览器缓存,低,清理,Safari,可通过浏览器设置界面清理
+docker_cache,"docker,container,image,layer",docker,,Docker 镜像、容器和数据卷缓存,高,谨慎,docker,建议用 docker system prune 代替手动删除
+brew_cache,"homebrew,brew,macos,package",~/Library/Caches/Homebrew,,Homebrew 下载的包缓存,低,清理,Homebrew,"brew cleanup 等效操作"
+android_cache,"android,sdk,build,gradle",.android,,Android SDK 和构建缓存,中,谨慎,Android,确认不再需要特定版本的 SDK 后再清理
+xcode_cache,"xcode,ios,macos,derived",~/Library/Developer/Xcode,,Xcode 构建缓存和派生数据,中,谨慎,Xcode,删除后首次编译会变慢；可在 Xcode 设置中清理
+log_files,"log,logging,diagnostic,output",,".log,.out",应用程序运行日志文件,低,清理,,建议保留最近 7 天的日志；排查问题时勿删
+temp_files,"temporary,temp,tmp,backup",,".tmp,.bak,.swp,.temp",临时文件和备份文件,低,清理,,确认不是正在使用中的文件后再删除
+crash_dumps,"crash,core,dump,debug,memory",core,".dmp,.core",程序崩溃时产生的调试转储文件，体积大且通常无长期价值,低,清理,,如近期未遇到崩溃问题可安全删除
+core_dumps,"core,dump,linux,unix,debug",core,,Unix/Linux 核心转储文件，用于调试崩溃,低,清理,,确认不需要调试后再删除
+swap_files,"swap,vim,editor,temporary",,".swp,.swo",Vim/编辑器临时交换文件,低,清理,,确认对应文件已保存且不再编辑
+thumbnail_cache,"thumbnail,image,preview,cache",,.thumb,图片缩略图缓存，可安全删除,低,清理,,系统会自动重建缩略图
+office_temp,"office,microsoft,word,excel,temp",,~$,Microsoft Office 临时文件（通常以 ~$ 开头）,低,清理,Office,确认原文档已保存并关闭后再删除
+itunes_cache,"itunes,apple,music,backup",iTunes,,iTunes 备份和缓存文件,中,谨慎,iTunes,确认不需要旧备份后再清理
+adobe_cache,"adobe,photoshop,premiere,media",,"Media Cache",Adobe 应用媒体缓存文件,中,谨慎,Adobe,删除后项目加载可能变慢；可在应用内清理
+coverage_data,"coverage,test,report,python",.coverage,,代码覆盖率测试数据文件,低,清理,pytest-cov,可安全删除；下次运行测试会重新生成
